@@ -55,6 +55,8 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=60.0)
     ap.add_argument("--task", default=TASK, help="모델에게 줄 명령 문장")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--n-action-steps", type=int, default=None,
+                    help="예측한 행동 묶음 중 몇 스텝만 실행하고 다시 예측할지 (작을수록 자주 다시 봄)")
     ap.add_argument("--no-viewer", action="store_true")
     ap.add_argument("--out", default=None, help="결과를 덧붙일 csv 파일")
     ap.add_argument("--name", default="", help="csv 에 남길 실험 이름")
@@ -67,10 +69,13 @@ def main():
     cfg.device = args.device
     policy = get_policy_class(cfg.type).from_pretrained(args.policy, config=cfg)
     policy.to(args.device).eval()
+    if args.n_action_steps:
+        policy.config.n_action_steps = args.n_action_steps
     preprocess, postprocess = make_pre_post_processors(
         policy.config, pretrained_path=args.policy,
         preprocessor_overrides={"device_processor": {"device": args.device}})
-    print(f"모델 종류: {cfg.type} / 장치: {args.device} / 명령: '{args.task}'")
+    print(f"모델 종류: {cfg.type} / 장치: {args.device} / 명령: '{args.task}' / "
+          f"묶음 실행 스텝: {policy.config.n_action_steps}")
 
     # ---------------------------------------------------------------- 씬 준비
     model = mujoco.MjModel.from_xml_path(args.scene)
