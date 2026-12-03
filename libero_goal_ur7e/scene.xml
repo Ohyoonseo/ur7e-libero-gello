@@ -1,0 +1,583 @@
+<mujoco model="libero_goal_ur7e">
+  <compiler autolimits="true" angle="radian"/>
+  <option timestep="0.002" density="1.2" viscosity="2.0000000000000002e-05" impratio="10" integrator="implicitfast" cone="elliptic"/>
+  <size njmax="5000" nconmax="5000"/>
+  <visual>
+    <map znear="0.001"/>
+  </visual>
+  <default>
+    <default class="/"/>
+    <default class="ur7e/">
+      <default class="ur7e/ur7e">
+        <material specular="0.5" shininess="0.25"/>
+        <joint axis="0 1 0" range="-6.2831900000000003 6.2831900000000003" armature="0.10000000000000001"/>
+        <site group="4" rgba="0.5 0.5 0.5 0.29999999999999999" size="0.001"/>
+        <general ctrlrange="-6.2831000000000001 6.2831000000000001" forcerange="-150 150" gaintype="fixed" biastype="affine" gainprm="2000" biasprm="0 -2000 -400"/>
+        <default class="ur7e/size3">
+          <default class="ur7e/size3_limited">
+            <joint range="-3.1415899999999999 3.1415899999999999"/>
+            <general ctrlrange="-3.1415899999999999 3.1415899999999999"/>
+          </default>
+        </default>
+        <default class="ur7e/size1">
+          <general forcerange="-28 28" gainprm="500" biasprm="0 -500 -100"/>
+        </default>
+        <default class="ur7e/visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+        </default>
+        <default class="ur7e/collision">
+          <geom type="capsule" group="3"/>
+          <default class="ur7e/eef_collision">
+            <geom type="cylinder"/>
+          </default>
+        </default>
+      </default>
+    </default>
+    <default class="ur7e/robotiq_2f85/">
+      <default class="ur7e/robotiq_2f85/2f85">
+        <mesh scale="0.001 0.001 0.001"/>
+        <joint axis="1 0 0"/>
+        <general biastype="affine"/>
+        <default class="ur7e/robotiq_2f85/driver">
+          <joint solreflimit="0.0050000000000000001 1" solimplimit="0.94999999999999996 0.98999999999999999 0.001" range="0 0.80000000000000004" armature="0.0050000000000000001" damping="0.10000000000000001"/>
+        </default>
+        <default class="ur7e/robotiq_2f85/follower">
+          <joint pos="0 -0.017999999999999999 0.0064999999999999997" solreflimit="0.0050000000000000001 1" solimplimit="0.94999999999999996 0.98999999999999999 0.001" range="-0.872664 0.872664" armature="0.001"/>
+        </default>
+        <default class="ur7e/robotiq_2f85/spring_link">
+          <joint stiffness="0.050000000000000003" range="-0.29670597283 0.80000000000000004" springref="2.6200000000000001" armature="0.001" damping="0.00125"/>
+        </default>
+        <default class="ur7e/robotiq_2f85/coupler">
+          <joint solreflimit="0.0050000000000000001 1" solimplimit="0.94999999999999996 0.98999999999999999 0.001" range="-1.5700000000000001 0" armature="0.001"/>
+        </default>
+        <default class="ur7e/robotiq_2f85/visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+        </default>
+        <default class="ur7e/robotiq_2f85/collision">
+          <geom type="mesh" group="3"/>
+          <default class="ur7e/robotiq_2f85/pad_box1">
+            <geom type="box" priority="1" size="0.010999999999999999 0.0040000000000000001 0.0093749999999999997" rgba="0.55000000000000004 0.55000000000000004 0.55000000000000004 1" friction="0.69999999999999996" mass="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001" pos="0 -0.0025999999999999999 0.028125000000000001"/>
+          </default>
+          <default class="ur7e/robotiq_2f85/pad_box2">
+            <geom type="box" priority="1" size="0.010999999999999999 0.0040000000000000001 0.0093749999999999997" rgba="0.45000000000000001 0.45000000000000001 0.45000000000000001 1" friction="0.59999999999999998" mass="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001" pos="0 -0.0025999999999999999 0.0093749999999999997"/>
+          </default>
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture name="//unnamed_texture_0" type="skybox" builtin="gradient" rgb1="0.90000000000000002 0.90000000000000002 1" rgb2="0.20000000000000001 0.29999999999999999 0.40000000000000002" width="256" height="1536"/>
+    <texture name="texplane" type="2d" file="light-gray-floor-tile-8a9382967918924988e5f8b79fd2a563c11dea3d.png"/>
+    <texture name="tex-table" type="cube" file="martin_novak_wood_table-f306594edd1175bfb3bfe0e1aea90755a0df5eed.png"/>
+    <texture name="tex-table-legs" type="cube" file="martin_novak_wood_table-f306594edd1175bfb3bfe0e1aea90755a0df5eed.png"/>
+    <texture name="tex-wall" type="2d" file="light-gray-plaster-5d67f08e87f36926c62376edbc5de353ef100574.png"/>
+    <texture name="textable" type="cube" builtin="flat" rgb1="0.5 0.5 0.5" width="512" height="3072"/>
+    <texture name="akita_black_bowl_1_tex-akita_black_bowl" type="2d" file="texture-075b132bdfee355316a28c9691d5bc5e7ab6d0b1.png"/>
+    <texture name="cream_cheese_1_tex-cream_cheese" type="2d" file="texture_map-e0c33565fcc06c117b005b64599fb4880ec874b5.png"/>
+    <texture name="wine_bottle_1_tex-wine_bottle_red_logo" type="2d" file="label_wine-799eb25d122deb77e48e27afa99e821a8855ca3f.png"/>
+    <texture name="wine_bottle_1_tex-wine_bottle_red_cork" type="2d" file="cork_texture-958ffe3d96b5a9d705b21d0941cf59923c0f258e.png"/>
+    <texture name="plate_1_tex-model" type="2d" file="texture-245917f03ff19e85dce27bb6695771d1edcc2e1e.png"/>
+    <texture name="wooden_cabinet_1_tex-wooden_cabinet" type="2d" file="dark_fine_wood-f49658238e943d84f8cfedebdabeb67d97c4465d.png"/>
+    <texture name="wooden_cabinet_1_tex-wooden_cabinet_base" type="2d" file="dark_fine_wood-f49658238e943d84f8cfedebdabeb67d97c4465d.png"/>
+    <texture name="wooden_cabinet_1_tex-wooden_cabinet_handle" type="2d" file="metal-f7712b23ed845b6f6c7d329796659f705acadb4b.png"/>
+    <texture name="flat_stove_1_tex-stove_knob" type="2d" file="metal-f7712b23ed845b6f6c7d329796659f705acadb4b.png"/>
+    <texture name="flat_stove_1_tex-stove_metal" type="2d" file="metal-f7712b23ed845b6f6c7d329796659f705acadb4b.png"/>
+    <texture name="wine_rack_1_tex-wine_rack_stand" type="2d" file="mahogany-4b6e7c3de21ec441f5841611ad80d927e5eaf711.png"/>
+    <texture name="wine_rack_1_tex-wine_rack_planes" type="2d" file="light-wood-a6ff1939d252352fdd445e40387323d19bd19f4c.png"/>
+    <material name="floorplane" class="/" texture="texplane" texrepeat="3 3" texuniform="true" specular="0" shininess="0"/>
+    <material name="table_texture" class="/" texture="tex-table" specular="0.20000000000000001" shininess="0"/>
+    <material name="table_legs" class="/" texture="tex-table-legs" shininess="0.80000000000000004" reflectance="0.80000000000000004"/>
+    <material name="walls_mat" class="/" texture="tex-wall" texrepeat="3 3" texuniform="true" specular="0.80000000000000004" shininess="0.10000000000000001"/>
+    <material name="table_mat" class="/" texture="textable"/>
+    <material name="akita_black_bowl_1_akita_black_bowl" class="/" texture="akita_black_bowl_1_tex-akita_black_bowl" reflectance="0.5"/>
+    <material name="cream_cheese_1_cream_cheese" class="/" texture="cream_cheese_1_tex-cream_cheese" reflectance="0.5"/>
+    <material name="wine_bottle_1_wine_bottle_red_logo" class="/" texture="wine_bottle_1_tex-wine_bottle_red_logo" reflectance="0.5"/>
+    <material name="wine_bottle_1_wine_bottle_red_cork" class="/" texture="wine_bottle_1_tex-wine_bottle_red_cork" reflectance="0.5"/>
+    <material name="wine_bottle_1_wine_bottle_red_main" class="/" reflectance="0.5" rgba="0.0040000000000000001 0.035999999999999997 0.002 1"/>
+    <material name="plate_1_model" class="/" texture="plate_1_tex-model" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_top" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_base" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet_base" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_top_handle" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet_handle" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_middle" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_middle_handle" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet_handle" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_bottom" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet" reflectance="0.5"/>
+    <material name="wooden_cabinet_1_wooden_cabinet_bottom_handle" class="/" texture="wooden_cabinet_1_tex-wooden_cabinet_handle" reflectance="0.5"/>
+    <material name="flat_stove_1_stove_knob_base" class="/" texture="flat_stove_1_tex-stove_knob" reflectance="0.5"/>
+    <material name="flat_stove_1_stove_knob_button" class="/" texture="flat_stove_1_tex-stove_knob" reflectance="0.5"/>
+    <material name="flat_stove_1_stove_knob_metal" class="/" texture="flat_stove_1_tex-stove_metal" shininess="1" reflectance="0.5"/>
+    <material name="wine_rack_1_wine_rack_stand" class="/" texture="wine_rack_1_tex-wine_rack_stand" reflectance="0.5"/>
+    <material name="wine_rack_1_wine_rack_planes" class="/" texture="wine_rack_1_tex-wine_rack_planes" reflectance="0.5"/>
+    <material name="wine_rack_1_wine_rack_stoppers" class="/" reflectance="0.5" rgba="0 0.34499999999999997 0.54500000000000004 0.10000000000000001"/>
+    <mesh name="akita_black_bowl_1_akita_black_bowl_vis" class="/" file="akita_black_bowl_vis-ee85d8d9c74a54068dbf0d033f2f17f01850984b.msh" scale="0.69999999999999996 0.69999999999999996 0.69999999999999996"/>
+    <mesh name="cream_cheese_1_cream_cheese_vis" class="/" file="cream_cheese_vis-b844683866fab2bdea135a810f7480adb6b25c36.msh" scale="0.0080000000000000002 0.0080000000000000002 0.0080000000000000002"/>
+    <mesh name="wine_bottle_1_wine_bottle_red_logo_vis" class="/" file="wine_bottle_red_logo_vis-fdea07ed56409dd10348dcc2d6a3fb5339d2dff9.msh" scale="0.505 0.505 0.505"/>
+    <mesh name="wine_bottle_1_wine_bottle_red_cork_vis" class="/" file="wine_bottle_red_cork_vis-03f795f8c301b0e6e49383628ea4bc99d96c12cd.msh" scale="0.5 0.5 0.5"/>
+    <mesh name="wine_bottle_1_wine_bottle_red_main_vis" class="/" file="wine_bottle_red_main_vis-6c00daf2088bb47d3ecb70c044273cd2274b7876.msh" scale="0.5 0.5 0.5"/>
+    <mesh name="plate_1_model_vis" class="/" file="model_vis-f62572e98f0ad8ba9eb566e87cada683646051d3.msh" scale="0.5 0.5 0.5"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_top_vis" class="/" file="wooden_cabinet_top_vis-6cfa660bbfbe845424e0007c97e8da0d25e1a457.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_base_vis" class="/" file="wooden_cabinet_base_vis-08ebaac72623356bce2fd821dfc8f2b742277fce.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_top_handle_vis" class="/" file="wooden_cabinet_top_handle_vis-f940cb773de0c73c0311c1396aed368553c936c5.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_middle_vis" class="/" file="wooden_cabinet_middle_vis-85d9a8aeb1eceda6bc7c5f8706cbf59031a21ec1.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_middle_handle_vis" class="/" file="wooden_cabinet_middle_handle_vis-6fd6cf2a0171ae8e19b56ad29dc81cca77033a05.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_bottom_vis" class="/" file="wooden_cabinet_bottom_vis-cdcb520057a35e4e11d0b18d3c82749b30bb059a.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="wooden_cabinet_1_wooden_cabinet_bottom_handle_vis" class="/" file="wooden_cabinet_bottom_handle_vis-1b0060ca193bed4b628b6b768c1b73da9a83da1a.msh" scale="0.050000000000000003 0.050000000000000003 0.050000000000000003"/>
+    <mesh name="flat_stove_1_stove_knob_base_vis" class="/" file="stove_knob_base_vis-023077e3f417f8f539f359d4a95f02f7f74579ba.msh"/>
+    <mesh name="flat_stove_1_stove_knob_button_vis" class="/" file="stove_knob_button_vis-8bec2414bb32f2139fbfd0d8df37b9396bafaab6.msh"/>
+    <mesh name="flat_stove_1_burnerplate" class="/" file="burnerplate-f31d4dd6d44268e4b3264e8ef504c84ad12c0441.stl" scale="0.55000000000000004 0.55000000000000004 0.45000000000000001"/>
+    <mesh name="wine_rack_1_wine_rack_stand_vis" class="/" file="wine_rack_stand_vis-8697a65202a1fcf01ea9e5568a7b9caa0830fea9.msh" scale="0.0044999999999999997 0.0044999999999999997 0.0044999999999999997"/>
+    <mesh name="wine_rack_1_wine_rack_planes_vis" class="/" file="wine_rack_planes_vis-a03e52445a98f5f730f9bd9ac0a132cbc993e119.msh" scale="0.0044999999999999997 0.0044999999999999997 0.0044999999999999997"/>
+    <mesh name="wine_rack_1_wine_rack_stoppers_vis" class="/" file="wine_rack_stoppers_vis-5ba81caa9bf97fc5ad68e1e045a7b4fc1197f892.msh" scale="0.0044999999999999997 0.0044999999999999997 0.0044999999999999997"/>
+    <material name="ur7e/black" class="ur7e/ur7e" rgba="0.033000000000000002 0.033000000000000002 0.033000000000000002 1"/>
+    <material name="ur7e/jointgray" class="ur7e/ur7e" rgba="0.27800000000000002 0.27800000000000002 0.27800000000000002 1"/>
+    <material name="ur7e/linkgray" class="ur7e/ur7e" rgba="0.81999999999999995 0.81999999999999995 0.81999999999999995 1"/>
+    <material name="ur7e/urblue" class="ur7e/ur7e" rgba="0.48999999999999999 0.67800000000000005 0.80000000000000004 1"/>
+    <mesh name="ur7e/base_0" class="ur7e/" file="base_0-d5328a99917358d9aa384f12743fe73698461d1c.obj"/>
+    <mesh name="ur7e/base_1" class="ur7e/" file="base_1-d1c667ae5f87b9c900fdeadad850205153846396.obj"/>
+    <mesh name="ur7e/shoulder_0" class="ur7e/" file="shoulder_0-89051b80580d45ef39cb220bf068742b01770552.obj"/>
+    <mesh name="ur7e/shoulder_1" class="ur7e/" file="shoulder_1-50ba15e82459989cf7f17cba7b1aafbca2781206.obj"/>
+    <mesh name="ur7e/shoulder_2" class="ur7e/" file="shoulder_2-29ad171bec79e2912abb81d250aaf5ff9a67bc60.obj"/>
+    <mesh name="ur7e/upperarm_0" class="ur7e/" file="upperarm_0-16bfdf8d1b19d35ef0adbc4cf29ab0c7edb62dcf.obj"/>
+    <mesh name="ur7e/upperarm_1" class="ur7e/" file="upperarm_1-c53724435bec35e1b608145457af767b038f4fd1.obj"/>
+    <mesh name="ur7e/upperarm_2" class="ur7e/" file="upperarm_2-199e0d0c1baa55a078742ed298800ff26d072c09.obj"/>
+    <mesh name="ur7e/upperarm_3" class="ur7e/" file="upperarm_3-62f2bba935d9ab94800a49bcb6ede7b0fa9dd071.obj"/>
+    <mesh name="ur7e/forearm_0" class="ur7e/" file="forearm_0-7994229075bdd0e4a5c860ca174278ee8eda8229.obj"/>
+    <mesh name="ur7e/forearm_1" class="ur7e/" file="forearm_1-c72848167eef89e0d9801ddd7da516e7e878776e.obj"/>
+    <mesh name="ur7e/forearm_2" class="ur7e/" file="forearm_2-3a33518f421ed893ff9b0d759af07b0e5900e78c.obj"/>
+    <mesh name="ur7e/forearm_3" class="ur7e/" file="forearm_3-54cad2556a94cdda04a7cef5c84554a7d9f3ab03.obj"/>
+    <mesh name="ur7e/wrist1_0" class="ur7e/" file="wrist1_0-6876ccb9d0084054268dd6aec007e5a61aea6c2d.obj"/>
+    <mesh name="ur7e/wrist1_1" class="ur7e/" file="wrist1_1-0f7e6640a9dfb98e58078997f5f82bd433879387.obj"/>
+    <mesh name="ur7e/wrist1_2" class="ur7e/" file="wrist1_2-3f6dcae8c736e2c42db3746db7f24ac4516aaca7.obj"/>
+    <mesh name="ur7e/wrist2_0" class="ur7e/" file="wrist2_0-fdb3f7bc360f8f37f6be6270c8b507291dc9b01c.obj"/>
+    <mesh name="ur7e/wrist2_1" class="ur7e/" file="wrist2_1-258ca475798c530d954723dc29f3d67086ead0d9.obj"/>
+    <mesh name="ur7e/wrist2_2" class="ur7e/" file="wrist2_2-c6734971531db7f2f09e746377aa9faccb69b192.obj"/>
+    <mesh name="ur7e/wrist3" class="ur7e/" file="wrist3-a1fffb4f599e121fb18be40e087b6fd7fb164e59.obj"/>
+    <material name="ur7e/robotiq_2f85/metal" class="ur7e/robotiq_2f85/" rgba="0.57999999999999996 0.57999999999999996 0.57999999999999996 1"/>
+    <material name="ur7e/robotiq_2f85/silicone" class="ur7e/robotiq_2f85/" rgba="0.18820000000000001 0.18820000000000001 0.18820000000000001 1"/>
+    <material name="ur7e/robotiq_2f85/gray" class="ur7e/robotiq_2f85/" rgba="0.4627 0.4627 0.4627 1"/>
+    <material name="ur7e/robotiq_2f85/black" class="ur7e/robotiq_2f85/" rgba="0.14899999999999999 0.14899999999999999 0.14899999999999999 1"/>
+    <mesh name="ur7e/robotiq_2f85/base_mount" class="ur7e/robotiq_2f85/2f85" file="base_mount-22e57178defe77afb6bdd333bfae16607f1eb3dd.stl"/>
+    <mesh name="ur7e/robotiq_2f85/base" class="ur7e/robotiq_2f85/2f85" file="base-e5dacbcc3971bfdb549ff8c7d38ea873ca7f2933.stl"/>
+    <mesh name="ur7e/robotiq_2f85/driver" class="ur7e/robotiq_2f85/2f85" file="driver-97efa43184c575b31ff1f3980641896f51492762.stl"/>
+    <mesh name="ur7e/robotiq_2f85/coupler" class="ur7e/robotiq_2f85/2f85" file="coupler-0a4240dc94992944cca6ec9e270ff1658fa86c55.stl"/>
+    <mesh name="ur7e/robotiq_2f85/follower" class="ur7e/robotiq_2f85/2f85" file="follower-39e4b8048f1395ee38cb45b37b5fec0e6f2aaec9.stl"/>
+    <mesh name="ur7e/robotiq_2f85/pad" class="ur7e/robotiq_2f85/2f85" file="pad-e6a633b2c81740b1f783ec4c6e695c8cc570f09d.stl"/>
+    <mesh name="ur7e/robotiq_2f85/silicone_pad" class="ur7e/robotiq_2f85/2f85" file="silicone_pad-c284384f3ca6dcdc24d6188a5d1a2d4c42c412ac.stl"/>
+    <mesh name="ur7e/robotiq_2f85/spring_link" class="ur7e/robotiq_2f85/2f85" file="spring_link-8f50234325193b84e9f86b7a63a24560a389c9bf.stl"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" class="/" type="plane" group="1" size="3 3 0.125" material="floorplane"/>
+    <geom name="wall_leftcorner_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="1.0600000000000001 1.5 0.01" material="walls_mat" pos="-1.25 2.25 1.5" quat="0.653281 0.653281 0.27059800000000001 0.27059800000000001"/>
+    <geom name="wall_rightcorner_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="1.0600000000000001 1.5 0.01" material="walls_mat" pos="-1.25 -2.25 1.5" quat="0.653281 0.653281 -0.27059800000000001 -0.27059800000000001"/>
+    <geom name="wall_left_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="1.75 1.5 0.01" material="walls_mat" pos="1.25 3 1.5" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+    <geom name="wall_right_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="1.75 1.5 0.01" material="walls_mat" pos="1.25 -3 1.5" quat="0.70710700000000004 -0.70710700000000004 0 0"/>
+    <geom name="wall_rear_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="1.5 1.5 0.01" material="walls_mat" pos="-2 0 1.5" quat="0.5 0.5 0.5 0.5"/>
+    <geom name="wall_front_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="3 1.5 0.01" material="walls_mat" pos="3 0 1.5" quat="0.5 0.5 -0.5 -0.5"/>
+    <camera name="frontview" class="/" pos="1 0 1.48" quat="0.56084199999999995 0.43064599999999997 0.43064599999999997 0.56084199999999995"/>
+    <camera name="birdview" class="/" pos="-0.20000000000000001 0 3" quat="0.70710700000000004 0 0 0.70710700000000004"/>
+    <camera name="agentview" class="/" pos="0.658613 0 1.6103499999999999" quat="0.63801799999999997 0.30485000000000001 0.30485000000000001 0.63801799999999997"/>
+    <camera name="sideview" class="/" pos="-0.056517699999999997 1.2761199999999999 1.4879599999999999" quat="0.0099050700000000002 0.0068779599999999998 0.59122300000000005 0.80641799999999997"/>
+    <camera name="galleryview" class="/" pos="2.8445499999999999 2.1279699999999999 3.1286200000000002" quat="0.42261399999999999 0.23374400000000001 0.41646899999999998 0.77026899999999998"/>
+    <light name="light1" class="/" castshadow="false" pos="1 1 4" dir="0 -0.14834 -0.98893600000000004" diffuse="0.80000000000000004 0.80000000000000004 0.80000000000000004"/>
+    <light name="light2" class="/" castshadow="false" pos="-3 -3 4" dir="0 -0.14834 -0.98893600000000004" diffuse="0.80000000000000004 0.80000000000000004 0.80000000000000004"/>
+    <body name="table" pos="0 0 0.875">
+      <geom name="table_collision" class="/" type="box" size="0.5 0.59999999999999998 0.025000000000000001" rgba="0.5 0.5 0 1" friction="0.59999999999999998"/>
+      <geom name="table_visual" class="/" type="box" contype="0" conaffinity="0" group="1" size="0.5 0.59999999999999998 0.025000000000000001" material="table_texture"/>
+      <geom name="table_leg1_visual" class="/" type="cylinder" contype="0" conaffinity="0" group="1" size="0.025000000000000001 0.4375" material="table_legs" pos="0.40000000000000002 0.5 -0.4375"/>
+      <geom name="table_leg2_visual" class="/" type="cylinder" contype="0" conaffinity="0" group="1" size="0.025000000000000001 0.4375" material="table_legs" pos="-0.40000000000000002 0.5 -0.4375"/>
+      <geom name="table_leg3_visual" class="/" type="cylinder" contype="0" conaffinity="0" group="1" size="0.025000000000000001 0.4375" material="table_legs" pos="-0.40000000000000002 -0.5 -0.4375"/>
+      <geom name="table_leg4_visual" class="/" type="cylinder" contype="0" conaffinity="0" group="1" size="0.025000000000000001 0.4375" material="table_legs" pos="0.40000000000000002 -0.5 -0.4375"/>
+      <site name="table_top" class="/" rgba="0 0 0 0" size="0.001" pos="0 0 0.025000000000000001"/>
+      <site name="main_table_plate_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="0.050000000000000003 -0.02 0.02"/>
+      <site name="main_table_akita_black_bowl_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="-0.089999999999999997 0 0.02"/>
+      <site name="main_table_wine_bottle_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="-0.20000000000000001 -0.050000000000000003 0.02"/>
+      <site name="main_table_cream_cheese_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="-0.050000000000000003 0.13 0.02"/>
+      <site name="main_table_stove_front_region" class="/" type="box" rgba="0 0 1 0" size="0.040000000000000001 0.040000000000000001 0.0070000000000000001" pos="-0.050000000000000003 0.20999999999999999 0.02"/>
+      <site name="main_table_cabinet_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="0.029999999999999999 -0.23999999999999999 0.02"/>
+      <site name="main_table_stove_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="-0.40999999999999998 0.20999999999999999 0.02"/>
+      <site name="main_table_wine_rack_region" class="/" type="box" rgba="0 0 1 0" size="0.01 0.01 0.0070000000000000001" pos="-0.26000000000000001 -0.26000000000000001 0.02"/>
+    </body>
+    <body name="akita_black_bowl_1_main" pos="-0.089328000000000005 0.0098580000000000004 0.89840399999999998" quat="0.70710700000000004 -2.8e-05 3.0000000000000001e-06 0.70710700000000004">
+      <joint name="akita_black_bowl_1_joint0" class="/" type="free" limited="false" actuatorfrclimited="false" damping="0.00050000000000000001"/>
+      <geom name="akita_black_bowl_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="akita_black_bowl_1_akita_black_bowl" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="akita_black_bowl_1_akita_black_bowl_vis"/>
+      <geom name="akita_black_bowl_1_g1" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0001 0.033610000000000001 0.0093900000000000008" quat="0.60990100000000003 -0.35780000000000001 -0.35780000000000001 -0.60990100000000003"/>
+      <geom name="akita_black_bowl_1_g2" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.01469 0.030169999999999999 0.0095899999999999996" quat="0.45959100000000003 -0.42672100000000002 0.26704099999999997 0.73169200000000001"/>
+      <geom name="akita_black_bowl_1_g3" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.02605 0.021080000000000002 0.00975" quat="0.29172100000000001 -0.47299099999999999 0.16619 0.81459199999999998"/>
+      <geom name="akita_black_bowl_1_g4" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.032530000000000003 0.0079299999999999995 0.0098399999999999998" quat="0.10854999999999999 -0.49698199999999998 0.056580199999999997 0.85908300000000004"/>
+      <geom name="akita_black_bowl_1_g5" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.032870000000000003 -0.0063499999999999997 0.0098399999999999998" quat="0.497612 -0.077220399999999995 0.86246400000000001 0.050740199999999999"/>
+      <geom name="akita_black_bowl_1_g6" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.026919999999999999 -0.019900000000000001 0.0098399999999999998" quat="0.47407899999999997 -0.26596900000000001 0.82405799999999996 0.15948999999999999"/>
+      <geom name="akita_black_bowl_1_g7" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.015570000000000001 -0.02964 0.0098399999999999998" quat="0.42646099999999998 -0.44336100000000001 0.74380199999999996 0.26138099999999997"/>
+      <geom name="akita_black_bowl_1_g8" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0012099999999999999 -0.033459999999999997 0.0098399999999999998" quat="0.597279 0.35786899999999999 0.34945900000000002 -0.62694899999999998"/>
+      <geom name="akita_black_bowl_1_g9" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.013509999999999999 -0.030630000000000001 0.0098399999999999998" quat="0.72248900000000005 0.27055000000000001 0.42069899999999999 -0.47730899999999998"/>
+      <geom name="akita_black_bowl_1_g10" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.025229999999999999 -0.022009999999999998 0.0098399999999999998" quat="0.17266899999999999 -0.80893700000000002 0.30890899999999999 0.46944799999999998"/>
+      <geom name="akita_black_bowl_1_g11" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.032219999999999999 -0.0091000000000000004 0.0098399999999999998" quat="0.85699800000000004 0.065499799999999997 0.49587900000000001 -0.12397"/>
+      <geom name="akita_black_bowl_1_g12" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.032219999999999999 -0.0091000000000000004 0.0098399999999999998" quat="0.85699800000000004 0.065499799999999997 0.49587900000000001 -0.12397"/>
+      <geom name="akita_black_bowl_1_g13" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.033480000000000003 0.00022000000000000001 0.0098399999999999998" quat="0.86591099999999999 -0.0047299999999999998 0.50017 -0.00248"/>
+      <geom name="akita_black_bowl_1_g14" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.030360000000000002 0.014109999999999999 0.0098399999999999998" quat="0.84662999999999999 -0.11101 0.48770999999999998 0.18174999999999999"/>
+      <geom name="akita_black_bowl_1_g15" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.021559999999999999 0.02562 0.0098399999999999998" quat="0.21392 0.78724099999999997 0.36065000000000003 -0.45212999999999998"/>
+      <geom name="akita_black_bowl_1_g16" class="/" type="box" size="0.00071000000000000002 0.00992 0.01187" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.01157 0.031419999999999997 0.0098399999999999998" quat="0.71324100000000001 -0.28870000000000001 0.40847099999999997 0.49101099999999998"/>
+      <geom name="akita_black_bowl_1_g17" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0001 0.047120000000000002 0.033669999999999999" quat="0.090410400000000002 0.70130300000000001 0.70130300000000001 -0.090410400000000002"/>
+      <geom name="akita_black_bowl_1_g18" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.017239999999999998 0.04385 0.033669999999999999" quat="0.10557999999999999 0.55929899999999999 0.81904900000000003 -0.072089899999999998"/>
+      <geom name="akita_black_bowl_1_g19" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.031739999999999997 0.03483 0.033669999999999999" quat="0.11688999999999999 0.40164 0.90683100000000005 -0.051760100000000003"/>
+      <geom name="akita_black_bowl_1_g20" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.042139999999999997 0.021080000000000002 0.033669999999999999" quat="0.22889999999999999 -0.12439 0.029510000000000002 0.96501899999999996"/>
+      <geom name="akita_black_bowl_1_g21" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.046890000000000001 0.0045999999999999999 0.033669999999999999" quat="0.12767999999999999 0.049489999999999999 0.99055899999999997 -0.0063800000000000003"/>
+      <geom name="akita_black_bowl_1_g22" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.04555 -0.01204 0.033669999999999999" quat="0.12678900000000001 0.126799 0.016349900000000001 -0.98365599999999997"/>
+      <geom name="akita_black_bowl_1_g23" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.038249999999999999 -0.02751 0.033669999999999999" quat="0.121729 -0.30324899999999999 0.94429600000000002 0.039089800000000001"/>
+      <geom name="akita_black_bowl_1_g24" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.025760000000000002 -0.039460000000000002 0.033669999999999999" quat="0.11249000000000001 -0.471279 0.87266900000000003 0.060749900000000003"/>
+      <geom name="akita_black_bowl_1_g25" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0101 -0.046019999999999998 0.033669999999999999" quat="0.62079700000000004 0.099709500000000006 0.080029600000000006 -0.77347600000000005"/>
+      <geom name="akita_black_bowl_1_g26" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0069800000000000001 -0.046600000000000003 0.033669999999999999" quat="0.75081900000000001 0.083519899999999994 0.096779900000000002 -0.64801900000000001"/>
+      <geom name="akita_black_bowl_1_g27" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.02325 -0.040980000000000003 0.033669999999999999" quat="0.064450199999999999 -0.85651299999999997 0.50004199999999999 0.11040999999999999"/>
+      <geom name="akita_black_bowl_1_g28" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.036310000000000002 -0.030030000000000001 0.033669999999999999" quat="0.93283199999999999 0.043420100000000003 0.12024 -0.33687099999999998"/>
+      <geom name="akita_black_bowl_1_g29" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.044749999999999998 -0.014749999999999999 0.033669999999999999" quat="0.020399899999999999 -0.97908700000000004 0.15826000000000001 0.12620000000000001"/>
+      <geom name="akita_black_bowl_1_g30" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.047079999999999997 0.0018500000000000001 0.033669999999999999" quat="0.0023800100000000001 0.99162300000000003 0.018440100000000001 -0.12781999999999999"/>
+      <geom name="akita_black_bowl_1_g31" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.047079999999999997 0.0018500000000000001 0.033669999999999999" quat="0.0023800100000000001 0.99162300000000003 0.018440100000000001 -0.12781999999999999"/>
+      <geom name="akita_black_bowl_1_g32" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.043409999999999997 0.018319999999999999 0.033669999999999999" quat="0.025239899999999999 0.97228700000000001 0.195739 -0.12533"/>
+      <geom name="akita_black_bowl_1_g33" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.034160000000000003 0.03245 0.033669999999999999" quat="0.047290100000000002 0.92146099999999997 0.36682999999999999 -0.11878"/>
+      <geom name="akita_black_bowl_1_g34" class="/" type="box" size="0.0012800000000000001 0.0093399999999999993 0.018749999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.020670000000000001 0.042340000000000003 0.033669999999999999" quat="0.067599800000000002 0.84174700000000002 0.52451800000000004 -0.1085"/>
+      <geom name="akita_black_bowl_1_g35" class="/" type="box" size="0.00125 0.0044400000000000004 0.018720000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.01056 0.045920000000000002 0.033669999999999999" quat="0.079530299999999998 0.776563 0.61693200000000004 -0.10009999999999999"/>
+      <geom name="akita_black_bowl_1_g36" class="/" type="box" size="0.0025799999999999998 0.015469999999999999 0.01617" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.00075000000000000002 0.0041700000000000001" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+      <geom name="akita_black_bowl_1_g37" class="/" type="box" size="0.0025799999999999998 0.0043099999999999996 0.01617" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.020209999999999999 0.0041700000000000001" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+      <geom name="akita_black_bowl_1_g38" class="/" type="box" size="0.0025799999999999998 0.0049500000000000004 0.015469999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.01821 0.00016000000000000001 0.0041700000000000001" quat="0.5 -0.5 0.5 0.5"/>
+      <geom name="akita_black_bowl_1_g39" class="/" type="box" size="0.0025799999999999998 0.0045300000000000002 0.015469999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.018100000000000002 4.0000000000000003e-05 0.0041700000000000001" quat="0.5 -0.5 0.5 0.5"/>
+      <geom name="akita_black_bowl_1_g40" class="/" type="box" size="0.0025799999999999998 0.0074099999999999999 0.01617" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0.0149 0.0041700000000000001" quat="0 0.70710700000000004 0 -0.70710700000000004"/>
+      <site name="akita_black_bowl_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+    </body>
+    <body name="cream_cheese_1_main" pos="-0.030595000000000001 0.14390600000000001 0.90890700000000002" quat="-0 -0 0 1">
+      <joint name="cream_cheese_1_joint0" class="/" type="free" limited="false" actuatorfrclimited="false" damping="0.00050000000000000001"/>
+      <geom name="cream_cheese_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="cream_cheese_1_cream_cheese" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="cream_cheese_1_cream_cheese_vis"/>
+      <geom name="cream_cheese_1_g1" class="/" type="box" size="0.0089359999999999995 0.021336000000000001 0.040607999999999998" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+      <site name="cream_cheese_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+    </body>
+    <body name="wine_bottle_1_main" pos="-0.202265 -0.063485 0.89886100000000002" quat="0 -1.2e-05 9.9999999999999995e-07 1">
+      <joint name="wine_bottle_1_joint0" class="/" type="free" limited="false" actuatorfrclimited="false" damping="0.00050000000000000001"/>
+      <geom name="wine_bottle_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_bottle_1_wine_bottle_red_main" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_bottle_1_wine_bottle_red_main_vis"/>
+      <geom name="wine_bottle_1_g1" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_bottle_1_wine_bottle_red_cork" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_bottle_1_wine_bottle_red_cork_vis"/>
+      <geom name="wine_bottle_1_g2" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_bottle_1_wine_bottle_red_logo" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_bottle_1_wine_bottle_red_logo_vis"/>
+      <geom name="wine_bottle_1_g3" class="/" type="box" size="0.01503 0.01503 0.036150000000000002" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.037260000000000001" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g4" class="/" type="box" size="0.0051999999999999998 0.0051999999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g5" class="/" type="box" size="0.0070000000000000001 0.0118 0.0118" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.081089999999999995" quat="0.5 0.5 -0.5 0.5"/>
+      <geom name="wine_bottle_1_g6" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0044999999999999997 0 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g7" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00381 -0.0024599999999999999 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g8" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0022300000000000002 -0.0038999999999999998 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g9" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00012 -0.0047800000000000004 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g10" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0035699999999999998 -0.0030100000000000001 0.10285999999999999" quat="0 0.70710700000000004 0.70710700000000004 0"/>
+      <geom name="wine_bottle_1_g11" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0038400000000000001 -0.00096000000000000002 0.10285999999999999" quat="0 0 1 0"/>
+      <geom name="wine_bottle_1_g12" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0034299999999999999 0.00314 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g13" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.00069999999999999999 0.0042399999999999998 0.10285999999999999" quat="0 0 1 0"/>
+      <geom name="wine_bottle_1_g14" class="/" type="box" size="0.0025799999999999998 0.0025799999999999998 0.05518" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0027200000000000002 0.0038300000000000001 0.10285999999999999" quat="0 0 0 1"/>
+      <geom name="wine_bottle_1_g15" class="/" type="box" size="0.0070000000000000001 0.0080300000000000007 0.0080300000000000007" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.093049999999999994" quat="0.5 0.5 -0.5 0.5"/>
+      <geom name="wine_bottle_1_g16" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.017299999999999999 0 0.033309999999999999" quat="0 0 1 0"/>
+      <geom name="wine_bottle_1_g17" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.01789 0 0.033309999999999999" quat="0 0 1 0"/>
+      <geom name="wine_bottle_1_g18" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00085999999999999998 0.01787 0.033309999999999999" quat="0 -0.72388799999999998 -0.68991800000000003 0"/>
+      <geom name="wine_bottle_1_g19" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.00024000000000000001 -0.01789 0.033309999999999999" quat="0 -0.71183099999999999 -0.70235099999999995 0"/>
+      <geom name="wine_bottle_1_g20" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.01124 -0.01392 0.033309999999999999" quat="0 -0.43119000000000002 0.90226099999999998 0"/>
+      <geom name="wine_bottle_1_g21" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.010710000000000001 0.014330000000000001 0.033309999999999999" quat="0 -0.89402300000000001 0.448021 0"/>
+      <geom name="wine_bottle_1_g22" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0121 0.013169999999999999 0.033309999999999999" quat="0 -0.91560900000000001 -0.40206999999999998 0"/>
+      <geom name="wine_bottle_1_g23" class="/" type="box" size="0.0019300000000000001 0.01055 0.029790000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.01363 -0.01158 0.033309999999999999" quat="0 0.34482000000000002 0.93866899999999998 0"/>
+      <site name="wine_bottle_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+    </body>
+    <body name="plate_1_main" pos="0.038474000000000001 -0.013435000000000001 0.90249999999999997" quat="0.70710700000000004 -2.6999999999999999e-05 1.2e-05 0.70710700000000004">
+      <joint name="plate_1_joint0" class="/" type="free" limited="false" actuatorfrclimited="false" damping="0.00050000000000000001"/>
+      <geom name="plate_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="plate_1_model" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="plate_1_model_vis"/>
+      <geom name="plate_1_g1" class="/" type="box" size="0.0022200000000000002 0.028510000000000001 0.03057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.00313" quat="0.49355900000000003 0.49355900000000003 -0.506359 0.506359"/>
+      <geom name="plate_1_g2" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0.048280000000000003 0.00696" quat="0.70573600000000003 0.121389 0.68789599999999995 0.11831899999999999"/>
+      <geom name="plate_1_g3" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0.048280000000000003 0.00696" quat="0.70573600000000003 0.121389 0.68789599999999995 0.11831899999999999"/>
+      <geom name="plate_1_g4" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.032370000000000003 0.035830000000000001 0.00696" quat="0.70114200000000004 0.36036099999999999 0.59839200000000003 -0.14305999999999999"/>
+      <geom name="plate_1_g5" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.048180000000000001 0.00314 0.00696" quat="0.59589999999999999 0.55891999999999997 0.41898999999999997 -0.39617999999999998"/>
+      <geom name="plate_1_g6" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.036580000000000001 -0.031519999999999999 0.00696" quat="0.67591199999999996 -0.40164100000000003 0.59224100000000002 0.17629"/>
+      <geom name="plate_1_g7" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0023 -0.048230000000000002 0.00696" quat="0.13507 0.69059000000000004 -0.105 -0.70272000000000001"/>
+      <geom name="plate_1_g8" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.033340000000000002 -0.03492 0.00696" quat="0.59338900000000006 0.15267 0.69910899999999998 -0.36854900000000002"/>
+      <geom name="plate_1_g9" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.04827 -0.0012999999999999999 0.00696" quat="0.408271 0.40746100000000002 0.58825099999999997 -0.56679100000000004"/>
+      <geom name="plate_1_g10" class="/" type="box" size="0.0025400000000000002 0.019130000000000001 0.028510000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.034419999999999999 0.033860000000000001 0.00696" quat="0.60515699999999994 -0.153919 0.68135699999999999 0.38189800000000002"/>
+      <site name="plate_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+    </body>
+    <body name="wooden_cabinet_1_main" pos="0.039572400000000001 -0.234017 0.90500000000000003" quat="0 0 0 1">
+      <site name="wooden_cabinet_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+      <body name="wooden_cabinet_1_base">
+        <geom name="wooden_cabinet_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_base" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_base_vis"/>
+        <geom name="wooden_cabinet_1_g1" class="/" type="box" size="0.0019300000000000001 0.10453 0.11106000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0039699999999999996 0.10954 0.1135" quat="0.49987900000000002 -0.50103900000000001 -0.50011899999999998 0.49895899999999999"/>
+        <geom name="wooden_cabinet_1_g2" class="/" type="box" size="0.00199 0.089599999999999999 0.12277" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0040499999999999998 0.01635 0.0068599999999999998" quat="0.70792100000000002 0.00065000099999999999 0.706291 -0.00065000099999999999"/>
+        <geom name="wooden_cabinet_1_g3" class="/" type="box" size="0.0051700000000000001 0.095420000000000005 0.10584" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.11216 0.016250000000000001 0.11426" quat="0 0 1 0"/>
+        <geom name="wooden_cabinet_1_g4" class="/" type="box" size="0.0051700000000000001 0.095420000000000005 0.10584" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.11898 0.016250000000000001 0.11426" quat="0 1 0 0"/>
+        <geom name="wooden_cabinet_1_g5" class="/" type="box" size="0.00231 0.10584 0.11912" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0021099999999999999 0.10938000000000001 0.11426" quat="0.49997000000000003 0.49997000000000003 -0.50002999999999997 -0.50002999999999997"/>
+        <geom name="wooden_cabinet_1_g6" class="/" type="box" size="0.00084999999999999995 0.089349999999999999 0.11168" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0037599999999999999 0.018679999999999999 0.14935000000000001" quat="0.70792100000000002 0.00065000099999999999 0.706291 -0.00065000099999999999"/>
+        <geom name="wooden_cabinet_1_g7" class="/" type="box" size="0.00084999999999999995 0.089349999999999999 0.11168" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0040800000000000003 0.018679999999999999 0.0093299999999999998" quat="0.00065000099999999999 -0.70792100000000002 0.00065000099999999999 0.706291"/>
+        <geom name="wooden_cabinet_1_g8" class="/" type="box" size="0.00084999999999999995 0.089349999999999999 0.11168" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0039199999999999999 0.018679999999999999 0.079280000000000003" quat="0.70792100000000002 0.00065000099999999999 0.706291 -0.00065000099999999999"/>
+        <geom name="wooden_cabinet_1_g9" class="/" type="box" size="0.00142 0.094089999999999993 0.12728999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0039399999999999999 0.015769999999999999 0.22156999999999999" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+        <site name="wooden_cabinet_1_top_side" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0 0" size="0.12534000000000001 0.094380000000000006 0.00147" pos="0.0035400000000000002 0.01567 0.22151999999999999"/>
+        <body name="wooden_cabinet_1_cabinet_top">
+          <inertial pos="0 0 0" mass="3" diaginertia="1 1 1"/>
+          <joint name="wooden_cabinet_1_top_level" class="/" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="50"/>
+          <geom name="wooden_cabinet_1_g10" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_top" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_top_vis"/>
+          <geom name="wooden_cabinet_1_g11" class="/" type="box" size="0.0027100000000000002 0.034270000000000002 0.10934000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.075240000000000001 0.18309" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g12" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.068390000000000006 0.18357999999999999" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g13" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 0.090770000000000003 0.18357999999999999" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g14" class="/" type="box" size="0.0024099999999999998 0.031649999999999998 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.10191 0.011050000000000001 0.18357999999999999" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g15" class="/" type="box" size="0.0024099999999999998 0.031329999999999997 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.10894 0.011050000000000001 0.18357999999999999" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g16" class="/" type="box" size="0.0040099999999999997 0.080949999999999994 0.10696" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00348 0.01048 0.15514" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+          <geom name="wooden_cabinet_1_g17" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_top_handle" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_top_handle_vis"/>
+          <geom name="wooden_cabinet_1_g18" class="/" type="box" size="0.0077000000000000002 0.0081700000000000002 0.044450000000000003" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0027799999999999999 -0.10161000000000001 0.18393000000000001" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g19" class="/" type="box" size="0.0050699999999999999 0.0055199999999999997 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.029159999999999998 -0.083479999999999999 0.18393000000000001" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <geom name="wooden_cabinet_1_g20" class="/" type="box" size="0.0050699999999999999 0.0055999999999999999 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0356 -0.083479999999999999 0.18393000000000001" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <site name="wooden_cabinet_1_top_region" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0" size="0.029929999999999998 0.075609999999999997 0.10224" pos="0.0032799999999999999 0.01128 0.18562999999999999" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+        </body>
+        <body name="wooden_cabinet_1_cabinet_middle">
+          <inertial pos="0 0 0" mass="3" diaginertia="1 1 1"/>
+          <joint name="wooden_cabinet_1_middle_level" class="/" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="50"/>
+          <geom name="wooden_cabinet_1_g21" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_middle" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_middle_vis"/>
+          <geom name="wooden_cabinet_1_g22" class="/" type="box" size="0.0027100000000000002 0.034270000000000002 0.10934000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.075240000000000001 0.11337999999999999" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g23" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 0.090770000000000003 0.11387" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g24" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.068390000000000006 0.11387" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g25" class="/" type="box" size="0.0024099999999999998 0.031329999999999997 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.10894 0.011050000000000001 0.11387" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g26" class="/" type="box" size="0.0024099999999999998 0.031649999999999998 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.10191 0.011050000000000001 0.11387" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g27" class="/" type="box" size="0.0040099999999999997 0.080949999999999994 0.10696" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00348 0.01048 0.085430000000000006" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+          <geom name="wooden_cabinet_1_g28" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_middle_handle" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_middle_handle_vis"/>
+          <geom name="wooden_cabinet_1_g29" class="/" type="box" size="0.0077000000000000002 0.0081700000000000002 0.044450000000000003" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0027799999999999999 -0.10161000000000001 0.11040999999999999" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g30" class="/" type="box" size="0.0050699999999999999 0.0055199999999999997 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.029159999999999998 -0.083479999999999999 0.11040999999999999" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <geom name="wooden_cabinet_1_g31" class="/" type="box" size="0.0050699999999999999 0.0055999999999999999 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0356 -0.083479999999999999 0.11040999999999999" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <site name="wooden_cabinet_1_middle_region" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0" size="0.029929999999999998 0.075609999999999997 0.10224" pos="0.0032799999999999999 0.01128 0.1169" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+        </body>
+        <body name="wooden_cabinet_1_cabinet_bottom">
+          <inertial pos="0 0 0" mass="3" diaginertia="1 1 1"/>
+          <joint name="wooden_cabinet_1_bottom_level" class="/" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="50"/>
+          <geom name="wooden_cabinet_1_g32" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_bottom" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_bottom_vis"/>
+          <geom name="wooden_cabinet_1_g33" class="/" type="box" size="0.0027100000000000002 0.034270000000000002 0.10934000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.075240000000000001 0.044760000000000001" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g34" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 0.090770000000000003 0.045249999999999999" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g35" class="/" type="box" size="0.0035599999999999998 0.032140000000000002 0.10679" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0033400000000000001 -0.068390000000000006 0.045249999999999999" quat="0.5 0.5 0.5 0.5"/>
+          <geom name="wooden_cabinet_1_g36" class="/" type="box" size="0.0024099999999999998 0.031329999999999997 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.10894 0.011050000000000001 0.045249999999999999" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g37" class="/" type="box" size="0.0024099999999999998 0.031649999999999998 0.081479999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.10191 0.011050000000000001 0.045249999999999999" quat="0.70710600000000001 0.70710600000000001 -0.00114999 -0.00114999"/>
+          <geom name="wooden_cabinet_1_g38" class="/" type="box" size="0.0040099999999999997 0.080949999999999994 0.10696" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00348 0.01048 0.016820000000000002" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+          <geom name="wooden_cabinet_1_g39" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wooden_cabinet_1_wooden_cabinet_bottom_handle" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wooden_cabinet_1_wooden_cabinet_bottom_handle_vis"/>
+          <geom name="wooden_cabinet_1_g40" class="/" type="box" size="0.0077000000000000002 0.0081700000000000002 0.044450000000000003" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0027799999999999999 -0.10161000000000001 0.041140000000000003" quat="0.5 0.5 -0.5 -0.5"/>
+          <geom name="wooden_cabinet_1_g41" class="/" type="box" size="0.0050699999999999999 0.0055199999999999997 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.029159999999999998 -0.083479999999999999 0.041140000000000003" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <geom name="wooden_cabinet_1_g42" class="/" type="box" size="0.0050699999999999999 0.0055999999999999999 0.01057" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.0356 -0.083479999999999999 0.041140000000000003" quat="0.70710700000000004 0.70710700000000004 0 0"/>
+          <site name="wooden_cabinet_1_bottom_region" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0" size="0.029929999999999998 0.075609999999999997 0.10224" pos="0.0032799999999999999 0.01128 0.047010000000000003" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+        </body>
+      </body>
+    </body>
+    <body name="flat_stove_1_main" pos="-0.404389 0.20236499999999999 0.90500000000000003">
+      <site name="flat_stove_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+      <body name="flat_stove_1_base">
+        <body name="flat_stove_1_burner" pos="0.14999999999999999 0 0">
+          <geom name="flat_stove_1_base_vis" class="/" type="box" group="1" size="0.095000000000000001 0.095000000000000001 0.02" material="flat_stove_1_stove_knob_metal"/>
+          <geom name="flat_stove_1_base" class="/" type="box" size="0.095000000000000001 0.095000000000000001 0.02" material="flat_stove_1_stove_knob_metal"/>
+          <geom name="flat_stove_1_collision_burner" class="/" type="box" size="0.095000000000000001 0.095000000000000001 0.00050000000000000001" rgba="0 0 0 0" pos="0 0 0.025000000000000001"/>
+          <site name="flat_stove_1_cook_region" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0 0" size="0.074999999999999997 0.074999999999999997 0.0025000000000000001" pos="0 0 0"/>
+          <site name="flat_stove_1_burner" class="/" type="cylinder" rgba="0.90000000000000002 0.050000000000000003 0.050000000000000003 -1" size="0.0625 0.00050000000000000001" pos="0 0 0.021999999999999999"/>
+          <body name="flat_stove_1_burner_plate">
+            <geom name="flat_stove_1_burner" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="flat_stove_1_stove_knob_metal" pos="0 0 0.025000000000000001" quat="1 0 0 0" mesh="flat_stove_1_burnerplate"/>
+          </body>
+        </body>
+        <body name="flat_stove_1_button" quat="0.70710700000000004 0 0 0.70710700000000004">
+          <inertial pos="0 0 0" mass="3" diaginertia="1 1 1"/>
+          <joint name="flat_stove_1_button" class="/" pos="0 0 0" axis="0 0 1" limited="true" range="-0.0050000000000000001 2.1000000000000001" damping="1"/>
+          <geom name="flat_stove_1_g4" class="/" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.10000000000000001 0.10000000000000001 0.10000000000000001 1" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="flat_stove_1_stove_knob_button_vis"/>
+          <geom name="flat_stove_1_g5" class="/" type="box" size="0.0062100000000000002 0.033959999999999997 0.033959999999999997" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00132 0.0045799999999999999 0.0065700000000000003" quat="0.0020600100000000001 -0.70710399999999995 0.0020600100000000001 0.70710399999999995"/>
+          <geom name="flat_stove_1_g6" class="/" type="box" size="0.00296 0.0062100000000000002 0.029389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0011100000000000001 -0.032340000000000001 0.0065700000000000003" quat="0.49854300000000001 0.49854300000000001 -0.50145300000000004 -0.50145300000000004"/>
+          <geom name="flat_stove_1_g7" class="/" type="box" size="0.00296 0.0062100000000000002 0.029389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0011100000000000001 -0.032340000000000001 0.0065700000000000003" quat="0.49854300000000001 0.49854300000000001 -0.50145300000000004 -0.50145300000000004"/>
+          <geom name="flat_stove_1_g8" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.024969999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00108 -0.036499999999999998 0.0065700000000000003" quat="0.49854799999999999 -0.49854799999999999 0.501448 -0.501448"/>
+          <geom name="flat_stove_1_g9" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.014160000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0010499999999999999 -0.041119999999999997 0.0065700000000000003" quat="0.49854300000000001 0.49854300000000001 -0.50145300000000004 -0.50145300000000004"/>
+          <geom name="flat_stove_1_g10" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.014160000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00158 0.049829999999999999 0.0065700000000000003" quat="0.49854799999999999 0.49854799999999999 -0.501448 -0.501448"/>
+          <geom name="flat_stove_1_g11" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.024969999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00156 0.046399999999999997 0.0065700000000000003" quat="0.501448 0.501448 0.49854799999999999 0.49854799999999999"/>
+          <geom name="flat_stove_1_g12" class="/" type="box" size="0.00296 0.0062100000000000002 0.029389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0015399999999999999 0.041750000000000002 0.0065700000000000003" quat="0.50145300000000004 0.50145300000000004 0.49854300000000001 0.49854300000000001"/>
+          <geom name="flat_stove_1_g13" class="/" type="box" size="0.00296 0.0062100000000000002 0.029389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0385 0.0041200000000000004 0.0065700000000000003" quat="0.707094 0.707094 -0.0042900200000000003 -0.0042900200000000003"/>
+          <geom name="flat_stove_1_g14" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.024969999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.043139999999999998 0.0040699999999999998 0.0065700000000000003" quat="0.0042900200000000003 0.0042900200000000003 0.707094 0.707094"/>
+          <geom name="flat_stove_1_g15" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.014160000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.04657 0.0040299999999999997 0.0065700000000000003" quat="0.707094 0.707094 -0.0043100200000000003 -0.0043100200000000003"/>
+          <geom name="flat_stove_1_g16" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.014160000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.043920000000000001 0.0054400000000000004 0.0065700000000000003" quat="0.70707500000000001 0.70707500000000001 -0.0067400400000000001 -0.0067400400000000001"/>
+          <geom name="flat_stove_1_g17" class="/" type="box" size="0.0021099999999999999 0.0062100000000000002 0.024969999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.040489999999999998 0.0053699999999999998 0.0065700000000000003" quat="0.0067300499999999996 0.0067300499999999996 0.70707500000000001 0.70707500000000001"/>
+          <geom name="flat_stove_1_g18" class="/" type="box" size="0.00296 0.0062100000000000002 0.029389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="-0.03585 0.00528 0.0065700000000000003" quat="0.70707500000000001 -0.70707500000000001 0.0067400400000000001 -0.0067400400000000001"/>
+          <geom name="flat_stove_1_g19" class="/" type="box" size="0.01214 0.024320000000000001 0.034540000000000001" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00139 0.01737 0.025700000000000001" quat="0.0020500100000000001 0.0020500100000000001 0.70710399999999995 0.70710399999999995"/>
+          <geom name="flat_stove_1_g20" class="/" type="box" size="0.0077600000000000004 0.01214 0.020480000000000002" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.0011800000000000001 -0.020029999999999999 0.024389999999999998" quat="0 -0.70915899999999998 -0.70504900000000004 0"/>
+          <geom name="flat_stove_1_g21" class="/" type="box" size="0.0077600000000000004 0.01214 0.017389999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00115 -0.02496 0.025049999999999999" quat="0 -0.70504900000000004 0.70915899999999998 0"/>
+          <geom name="flat_stove_1_g22" class="/" type="box" size="0.00415 0.01214 0.01661" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0.00108 -0.036429999999999997 0.017149999999999999" quat="0 -0.70504900000000004 0.70915899999999998 0"/>
+        </body>
+      </body>
+    </body>
+    <body name="wine_rack_1_main" pos="-0.26713300000000001 -0.25110700000000002 0.92000000000000004" quat="0 0 0 1">
+      <geom name="wine_rack_1_g0" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_rack_1_wine_rack_planes" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_rack_1_wine_rack_planes_vis"/>
+      <geom name="wine_rack_1_g1" class="/" type="box" size="0.0044999999999999997 0.078939999999999996 0.13438" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.0061000000000000004 0.25118000000000001" quat="0.68093099999999995 0.19061 0.68093099999999995 0.19061"/>
+      <geom name="wine_rack_1_g2" class="/" type="box" size="0.0044999999999999997 0.078939999999999996 0.13438" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.042729999999999997 0.12726999999999999" quat="0.68093099999999995 0.19061 -0.68093099999999995 -0.19061"/>
+      <geom name="wine_rack_1_g3" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_rack_1_wine_rack_stoppers" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_rack_1_wine_rack_stoppers_vis"/>
+      <geom name="wine_rack_1_g4" class="/" type="box" size="0.00108 0.0086700000000000006 0.13222" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.074770000000000003 0.22072" quat="0.61020399999999997 -0.35728199999999999 -0.61020399999999997 0.35728199999999999"/>
+      <geom name="wine_rack_1_g5" class="/" type="box" size="0.00108 0.0086700000000000006 0.13222" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.10911999999999999 0.097350000000000006" quat="0.35728199999999999 0.61020399999999997 -0.35728199999999999 -0.61020399999999997"/>
+      <geom name="wine_rack_1_g6" class="/" type="mesh" contype="0" conaffinity="0" group="1" material="wine_rack_1_wine_rack_stand" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" mesh="wine_rack_1_wine_rack_stand_vis"/>
+      <geom name="wine_rack_1_g7" class="/" type="box" size="0.0044999999999999997 0.066460000000000005 0.093020000000000005" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.0065700000000000003" quat="0.5 -0.5 0.5 0.5"/>
+      <geom name="wine_rack_1_g8" class="/" type="box" size="0.00447 0.060040000000000003 0.089950000000000002" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0.069349999999999995 0.010059999999999999" quat="0.7056 -0.046129999999999997 -0.7056 0.046129999999999997"/>
+      <geom name="wine_rack_1_g9" class="/" type="box" size="0.00447 0.060040000000000003 0.089950000000000002" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 -0.064299999999999996 0.012630000000000001" quat="0.0495897 -0.70536600000000005 -0.0495897 0.70536600000000005"/>
+      <geom name="wine_rack_1_g10" class="/" type="box" size="0.0044999999999999997 0.0141 0.090450000000000003" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0 0.020500000000000001" quat="0.70710700000000004 0 0.70710700000000004 0"/>
+      <geom name="wine_rack_1_g11" class="/" type="box" size="0.00762 0.0090500000000000008 0.16164999999999999" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0.29999999999999999" friction="0.94999999999999996 0.29999999999999999 0.10000000000000001" density="100" solref="0.001" solimp="0.998 0.998" pos="0 0.0088599999999999998 0.17025999999999999" quat="0 0 -0.13780999999999999 -0.99045899999999998"/>
+      <site name="wine_rack_1_top_region" class="/" type="box" rgba="0.80000000000000004 0.80000000000000004 0.80000000000000004 0" size="0.10087 0.021999999999999999 0.0025100000000000001" pos="0 -0.080030000000000004 0.21745" quat="0.85491200000000001 -0.51877300000000004 0 0"/>
+      <site name="wine_rack_1_default_site" class="/" rgba="1 0 0 0" size="0.002" pos="0 0 0"/>
+    </body>
+    <geom name="ur7e_pedestal" class="/" type="box" size="0.12 0.12 0.45000000000000001" rgba="0.25 0.25 0.25 1" pos="-0.66000000000000003 0 0.45000000000000001"/>
+    <body pos="-0.66000000000000003 0 0.90000000000000002" name="ur7e/">
+      <light name="ur7e/spotlight" class="ur7e/" mode="targetbodycom" target="ur7e/wrist_2_link" pos="0 -1 2"/>
+      <body name="ur7e/base" childclass="ur7e/ur7e" quat="0 0 0 -1">
+        <inertial pos="0 0 0" mass="4" diaginertia="0.0044333315599999999 0.0044333315599999999 0.0071999999999999998"/>
+        <geom name="ur7e//unnamed_geom_0" class="ur7e/visual" material="ur7e/black" mesh="ur7e/base_0"/>
+        <geom name="ur7e//unnamed_geom_1" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/base_1"/>
+        <body name="ur7e/shoulder_link" pos="0 0 0.16250000000000001" gravcomp="1">
+          <inertial pos="0 0 0" mass="3.7000000000000002" diaginertia="0.010267500000000001 0.010267500000000001 0.0066600000000000001"/>
+          <joint name="ur7e/shoulder_pan_joint" class="ur7e/size3" axis="0 0 1"/>
+          <geom name="ur7e//unnamed_geom_2" class="ur7e/visual" material="ur7e/urblue" mesh="ur7e/shoulder_0"/>
+          <geom name="ur7e//unnamed_geom_3" class="ur7e/visual" material="ur7e/black" mesh="ur7e/shoulder_1"/>
+          <geom name="ur7e//unnamed_geom_4" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/shoulder_2"/>
+          <geom name="ur7e//unnamed_geom_5" class="ur7e/collision" size="0.059999999999999998 0.059999999999999998" pos="0 0 -0.040000000000000001"/>
+          <body name="ur7e/upper_arm_link" pos="0 0.13800000000000001 0" quat="1 0 1 0" gravcomp="1">
+            <inertial pos="0 0 0.21249999999999999" mass="8.3930000000000007" diaginertia="0.13388600000000001 0.13388600000000001 0.0151074"/>
+            <joint name="ur7e/shoulder_lift_joint" class="ur7e/size3"/>
+            <geom name="ur7e//unnamed_geom_6" class="ur7e/visual" material="ur7e/linkgray" mesh="ur7e/upperarm_0"/>
+            <geom name="ur7e//unnamed_geom_7" class="ur7e/visual" material="ur7e/black" mesh="ur7e/upperarm_1"/>
+            <geom name="ur7e//unnamed_geom_8" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/upperarm_2"/>
+            <geom name="ur7e//unnamed_geom_9" class="ur7e/visual" material="ur7e/urblue" mesh="ur7e/upperarm_3"/>
+            <geom name="ur7e//unnamed_geom_10" class="ur7e/collision" size="0.059999999999999998 0.059999999999999998" pos="0 -0.040000000000000001 0" quat="1 1 0 0"/>
+            <geom name="ur7e//unnamed_geom_11" class="ur7e/collision" size="0.050000000000000003 0.20000000000000001" pos="0 0 0.20000000000000001"/>
+            <body name="ur7e/forearm_link" pos="0 -0.13100000000000001 0.42499999999999999" gravcomp="1">
+              <inertial pos="0 0 0.19600000000000001" mass="2.2749999999999999" diaginertia="0.031179599999999998 0.031179599999999998 0.0040949999999999997"/>
+              <joint name="ur7e/elbow_joint" class="ur7e/size3_limited"/>
+              <geom name="ur7e//unnamed_geom_12" class="ur7e/visual" material="ur7e/urblue" mesh="ur7e/forearm_0"/>
+              <geom name="ur7e//unnamed_geom_13" class="ur7e/visual" material="ur7e/linkgray" mesh="ur7e/forearm_1"/>
+              <geom name="ur7e//unnamed_geom_14" class="ur7e/visual" material="ur7e/black" mesh="ur7e/forearm_2"/>
+              <geom name="ur7e//unnamed_geom_15" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/forearm_3"/>
+              <geom name="ur7e//unnamed_geom_16" class="ur7e/collision" size="0.055 0.059999999999999998" pos="0 0.080000000000000002 0" quat="1 1 0 0"/>
+              <geom name="ur7e//unnamed_geom_17" class="ur7e/collision" size="0.037999999999999999 0.19" pos="0 0 0.20000000000000001"/>
+              <body name="ur7e/wrist_1_link" pos="0 0 0.39219999999999999" quat="1 0 1 0" gravcomp="1">
+                <inertial pos="0 0.127 0" mass="1.2190000000000001" diaginertia="0.0025598999999999999 0.0025598999999999999 0.0021941999999999999"/>
+                <joint name="ur7e/wrist_1_joint" class="ur7e/size1"/>
+                <geom name="ur7e//unnamed_geom_18" class="ur7e/visual" material="ur7e/black" mesh="ur7e/wrist1_0"/>
+                <geom name="ur7e//unnamed_geom_19" class="ur7e/visual" material="ur7e/urblue" mesh="ur7e/wrist1_1"/>
+                <geom name="ur7e//unnamed_geom_20" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/wrist1_2"/>
+                <geom name="ur7e//unnamed_geom_21" class="ur7e/collision" size="0.040000000000000001 0.070000000000000007" pos="0 0.050000000000000003 0" quat="1 1 0 0"/>
+                <body name="ur7e/wrist_2_link" pos="0 0.1263 0" gravcomp="1">
+                  <inertial pos="0 0 0.10000000000000001" mass="1.2190000000000001" diaginertia="0.0025598999999999999 0.0025598999999999999 0.0021941999999999999"/>
+                  <joint name="ur7e/wrist_2_joint" class="ur7e/size1" axis="0 0 1"/>
+                  <geom name="ur7e//unnamed_geom_22" class="ur7e/visual" material="ur7e/black" mesh="ur7e/wrist2_0"/>
+                  <geom name="ur7e//unnamed_geom_23" class="ur7e/visual" material="ur7e/urblue" mesh="ur7e/wrist2_1"/>
+                  <geom name="ur7e//unnamed_geom_24" class="ur7e/visual" material="ur7e/jointgray" mesh="ur7e/wrist2_2"/>
+                  <geom name="ur7e//unnamed_geom_25" class="ur7e/collision" size="0.040000000000000001 0.059999999999999998" pos="0 0 0.040000000000000001"/>
+                  <geom name="ur7e//unnamed_geom_26" class="ur7e/collision" size="0.040000000000000001 0.040000000000000001" pos="0 0.02 0.10000000000000001" quat="1 1 0 0"/>
+                  <body name="ur7e/wrist_3_link" pos="0 0 0.099699999999999997" gravcomp="1">
+                    <inertial pos="0 0.077168299999999995 0" quat="1 0 0 1" mass="0.18890000000000001" diaginertia="0.00013213400000000001 9.90863e-05 9.90863e-05"/>
+                    <joint name="ur7e/wrist_3_joint" class="ur7e/size1"/>
+                    <geom name="ur7e//unnamed_geom_27" class="ur7e/visual" material="ur7e/linkgray" mesh="ur7e/wrist3"/>
+                    <geom name="ur7e//unnamed_geom_28" class="ur7e/eef_collision" size="0.040000000000000001 0.02" pos="0 0.080000000000000002 0" quat="1 1 0 0"/>
+                    <site name="ur7e/attachment_site" pos="0 0.099599999999999994 0" quat="-1 1 0 0"/>
+                    <body pos="0 0.099599999999999994 0" quat="-1 1 0 0" name="ur7e/robotiq_2f85/">
+                      <body name="ur7e/robotiq_2f85/base_mount" childclass="ur7e/robotiq_2f85/2f85" pos="0 0 0.0070000000000000001">
+                        <geom name="ur7e/robotiq_2f85//unnamed_geom_0" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/base_mount"/>
+                        <geom name="ur7e/robotiq_2f85//unnamed_geom_1" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/base_mount"/>
+                        <body name="ur7e/robotiq_2f85/base" pos="0 0 0.0038" quat="1 0 0 -1">
+                          <inertial pos="0 -2.7039400000000001e-05 0.035467499999999999" quat="1 -0.00152849 0 0" mass="0.77744100000000005" diaginertia="0.00026028500000000002 0.000225381 0.00015270799999999999"/>
+                          <geom name="ur7e/robotiq_2f85//unnamed_geom_2" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/base"/>
+                          <geom name="ur7e/robotiq_2f85//unnamed_geom_3" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/base"/>
+                          <site name="ur7e/robotiq_2f85/pinch" type="sphere" group="5" rgba="0.90000000000000002 0.90000000000000002 0.90000000000000002 1" size="0.0050000000000000001" pos="0 0 0.14499999999999999"/>
+                          <body name="ur7e/robotiq_2f85/right_driver" pos="0 0.030601099999999999 0.054904000000000001">
+                            <inertial pos="2.96931e-12 0.017754700000000002 0.00107314" quat="0.68130100000000005 0.73200299999999996 0 0" mass="0.0089956299999999993" diaginertia="1.72352e-06 1.6090599999999999e-06 3.22006e-07"/>
+                            <joint name="ur7e/robotiq_2f85/right_driver_joint" class="ur7e/robotiq_2f85/driver"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_4" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/gray" mesh="ur7e/robotiq_2f85/driver"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_5" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/driver"/>
+                            <body name="ur7e/robotiq_2f85/right_coupler" pos="0 0.0315 -0.0041000000000000003">
+                              <inertial pos="0 0.0030120899999999998 0.023217499999999999" quat="0.70563600000000004 -0.045590400000000003 0.045590400000000003 0.70563600000000004" mass="0.0140974" diaginertia="4.1620600000000001e-06 3.5221600000000001e-06 8.8813100000000003e-07"/>
+                              <joint name="ur7e/robotiq_2f85/right_coupler_joint" class="ur7e/robotiq_2f85/coupler"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_6" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/coupler"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_7" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/coupler"/>
+                            </body>
+                          </body>
+                          <body name="ur7e/robotiq_2f85/right_spring_link" pos="0 0.0132 0.060900000000000003">
+                            <inertial pos="-8.6500500000000008e-09 0.018162399999999999 0.021265800000000001" quat="0.66340299999999996 -0.24473700000000001 0.24473700000000001 0.66340299999999996" mass="0.022164199999999998" diaginertia="8.9685299999999993e-06 6.7173299999999996e-06 2.6393100000000001e-06"/>
+                            <joint name="ur7e/robotiq_2f85/right_spring_link_joint" class="ur7e/robotiq_2f85/spring_link"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_8" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/spring_link"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_9" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/spring_link"/>
+                            <body name="ur7e/robotiq_2f85/right_follower" pos="0 0.055 0.037499999999999999">
+                              <inertial pos="0 -0.011046 0.012478599999999999" quat="1 0.16639999999999999 0 0" mass="0.012522200000000001" diaginertia="2.6741500000000001e-06 2.4559000000000001e-06 6.0203100000000003e-07"/>
+                              <joint name="ur7e/robotiq_2f85/right_follower_joint" class="ur7e/robotiq_2f85/follower"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_10" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/follower"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_11" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/follower"/>
+                              <body name="ur7e/robotiq_2f85/right_pad" pos="0 -0.0189 0.013520000000000001">
+                                <geom name="ur7e/robotiq_2f85/right_pad1" class="ur7e/robotiq_2f85/pad_box1"/>
+                                <geom name="ur7e/robotiq_2f85/right_pad2" class="ur7e/robotiq_2f85/pad_box2"/>
+                                <inertial pos="0 -0.0025000000000000001 0.018499999999999999" quat="0.70710700000000004 0 0 0.70710700000000004" mass="0.0035000000000000001" diaginertia="4.7395799999999999e-07 3.6458299999999998e-07 1.23958e-07"/>
+                                <geom name="ur7e/robotiq_2f85//unnamed_geom_14" class="ur7e/robotiq_2f85/visual" mesh="ur7e/robotiq_2f85/pad"/>
+                                <body name="ur7e/robotiq_2f85/right_silicone_pad">
+                                  <geom name="ur7e/robotiq_2f85//unnamed_geom_15" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/silicone_pad"/>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="ur7e/robotiq_2f85/left_driver" pos="0 -0.030601099999999999 0.054904000000000001" quat="0 0 0 1">
+                            <inertial pos="0 0.017754700000000002 0.00107314" quat="0.68130100000000005 0.73200299999999996 0 0" mass="0.0089956299999999993" diaginertia="1.72352e-06 1.6090599999999999e-06 3.22006e-07"/>
+                            <joint name="ur7e/robotiq_2f85/left_driver_joint" class="ur7e/robotiq_2f85/driver"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_16" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/gray" mesh="ur7e/robotiq_2f85/driver"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_17" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/driver"/>
+                            <body name="ur7e/robotiq_2f85/left_coupler" pos="0 0.0315 -0.0041000000000000003">
+                              <inertial pos="0 0.0030120899999999998 0.023217499999999999" quat="0.70563600000000004 -0.045590400000000003 0.045590400000000003 0.70563600000000004" mass="0.0140974" diaginertia="4.1620600000000001e-06 3.5221600000000001e-06 8.8813100000000003e-07"/>
+                              <joint name="ur7e/robotiq_2f85/left_coupler_joint" class="ur7e/robotiq_2f85/coupler"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_18" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/coupler"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_19" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/coupler"/>
+                            </body>
+                          </body>
+                          <body name="ur7e/robotiq_2f85/left_spring_link" pos="0 -0.0132 0.060900000000000003" quat="0 0 0 1">
+                            <inertial pos="-8.6500500000000008e-09 0.018162399999999999 0.021265800000000001" quat="0.66340299999999996 -0.24473700000000001 0.24473700000000001 0.66340299999999996" mass="0.022164199999999998" diaginertia="8.9685299999999993e-06 6.7173299999999996e-06 2.6393100000000001e-06"/>
+                            <joint name="ur7e/robotiq_2f85/left_spring_link_joint" class="ur7e/robotiq_2f85/spring_link"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_20" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/spring_link"/>
+                            <geom name="ur7e/robotiq_2f85//unnamed_geom_21" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/spring_link"/>
+                            <body name="ur7e/robotiq_2f85/left_follower" pos="0 0.055 0.037499999999999999">
+                              <inertial pos="0 -0.011046 0.012478599999999999" quat="1 0.16639999999999999 0 0" mass="0.012522200000000001" diaginertia="2.6741500000000001e-06 2.4559000000000001e-06 6.0203100000000003e-07"/>
+                              <joint name="ur7e/robotiq_2f85/left_follower_joint" class="ur7e/robotiq_2f85/follower"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_22" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/follower"/>
+                              <geom name="ur7e/robotiq_2f85//unnamed_geom_23" class="ur7e/robotiq_2f85/collision" mesh="ur7e/robotiq_2f85/follower"/>
+                              <body name="ur7e/robotiq_2f85/left_pad" pos="0 -0.0189 0.013520000000000001">
+                                <geom name="ur7e/robotiq_2f85/left_pad1" class="ur7e/robotiq_2f85/pad_box1"/>
+                                <geom name="ur7e/robotiq_2f85/left_pad2" class="ur7e/robotiq_2f85/pad_box2"/>
+                                <inertial pos="0 -0.0025000000000000001 0.018499999999999999" quat="1 0 0 1" mass="0.0035000000000000001" diaginertia="4.7395799999999999e-07 3.6458299999999998e-07 1.23958e-07"/>
+                                <geom name="ur7e/robotiq_2f85//unnamed_geom_26" class="ur7e/robotiq_2f85/visual" mesh="ur7e/robotiq_2f85/pad"/>
+                                <body name="ur7e/robotiq_2f85/left_silicone_pad">
+                                  <geom name="ur7e/robotiq_2f85//unnamed_geom_27" class="ur7e/robotiq_2f85/visual" material="ur7e/robotiq_2f85/black" mesh="ur7e/robotiq_2f85/silicone_pad"/>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <camera name="ur7e/robotiq_2f85/wrist_cam" fovy="58" pos="0 -0.089999999999999997 0" quat="0 1 0 0"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_0" body1="ur7e/robotiq_2f85/base" body2="ur7e/robotiq_2f85/left_driver"/>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_1" body1="ur7e/robotiq_2f85/base" body2="ur7e/robotiq_2f85/right_driver"/>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_2" body1="ur7e/robotiq_2f85/base" body2="ur7e/robotiq_2f85/left_spring_link"/>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_3" body1="ur7e/robotiq_2f85/base" body2="ur7e/robotiq_2f85/right_spring_link"/>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_4" body1="ur7e/robotiq_2f85/right_coupler" body2="ur7e/robotiq_2f85/right_follower"/>
+    <exclude name="ur7e/robotiq_2f85//unnamed_contact_5" body1="ur7e/robotiq_2f85/left_coupler" body2="ur7e/robotiq_2f85/left_follower"/>
+  </contact>
+  <equality>
+    <connect name="ur7e/robotiq_2f85//unnamed_equality_0" class="ur7e/robotiq_2f85/" solref="0.0050000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001" body1="ur7e/robotiq_2f85/right_follower" body2="ur7e/robotiq_2f85/right_coupler" anchor="0 0 0"/>
+    <connect name="ur7e/robotiq_2f85//unnamed_equality_1" class="ur7e/robotiq_2f85/" solref="0.0050000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001" body1="ur7e/robotiq_2f85/left_follower" body2="ur7e/robotiq_2f85/left_coupler" anchor="0 0 0"/>
+    <joint name="ur7e/robotiq_2f85//unnamed_equality_2" class="ur7e/robotiq_2f85/" solref="0.0050000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001" joint1="ur7e/robotiq_2f85/right_driver_joint" joint2="ur7e/robotiq_2f85/left_driver_joint" polycoef="0 1 0 0 0"/>
+  </equality>
+  <tendon>
+    <fixed name="ur7e/robotiq_2f85/split" class="ur7e/robotiq_2f85/">
+      <joint joint="ur7e/robotiq_2f85/right_driver_joint" coef="0.5"/>
+      <joint joint="ur7e/robotiq_2f85/left_driver_joint" coef="0.5"/>
+    </fixed>
+  </tendon>
+  <actuator>
+    <general name="ur7e/shoulder_pan" class="ur7e/size3" joint="ur7e/shoulder_pan_joint"/>
+    <general name="ur7e/shoulder_lift" class="ur7e/size3" joint="ur7e/shoulder_lift_joint"/>
+    <general name="ur7e/elbow" class="ur7e/size3_limited" joint="ur7e/elbow_joint"/>
+    <general name="ur7e/wrist_1" class="ur7e/size1" joint="ur7e/wrist_1_joint"/>
+    <general name="ur7e/wrist_2" class="ur7e/size1" joint="ur7e/wrist_2_joint"/>
+    <general name="ur7e/wrist_3" class="ur7e/size1" joint="ur7e/wrist_3_joint"/>
+    <general name="ur7e/robotiq_2f85/fingers_actuator" class="ur7e/robotiq_2f85/2f85" ctrlrange="0 255" forcerange="-5 5" tendon="ur7e/robotiq_2f85/split" gainprm="0.31372549999999999 0 0" biasprm="0 -100 -10"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="-0.089328000000000005 0.0098580000000000004 0.89840399999999998 0.70710678090617973 -2.7999991324330025e-05 2.9999990704639317e-06 0.70710678090617973 -0.030595000000000001 0.14390600000000001 0.90890700000000002 -0 -0 0 1 -0.202265 -0.063485 0.89886100000000002 0 -1.1999999999130001e-05 9.9999999992749986e-07 0.99999999992749999 0.038474000000000001 -0.013435000000000001 0.90249999999999997 0.70710678087789547 -2.6999991633095384e-05 1.1999996281375727e-05 0.70710678087789547 0 0 0 0 -3.302 -1.5629999999999999 1.607 -1.5229999999999999 -1.615 -3.1179999999999999 0 0 0 0 0 0 0 0" ctrl="-3.302 -1.5629999999999999 1.607 -1.5229999999999999 -1.615 -3.1179999999999999 0"/>
+  </keyframe>
+</mujoco>
