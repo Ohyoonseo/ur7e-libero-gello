@@ -45,6 +45,29 @@ def is_success(model, data, bowl_id, plate_id):
             return True
     return False
 
+SIDE_OFFSET = (0.0, 0.6, 0.35)      # rerender_side.py 와 똑같은 옆 카메라 위치 (접시 기준)
+
+
+def build_with_side_cam(scene, init):
+    """rerender_side.py 와 똑같은 방법으로 옆 카메라(side_cam)를 붙인 모델을 만든다."""
+    m0 = mujoco.MjModel.from_xml_path(scene)
+    d0 = mujoco.MjData(m0)
+    mujoco.mj_resetDataKeyframe(m0, d0, m0.key("home").id)
+    k = 0
+    for n in init["joint_names"]:
+        j = m0.joint(n).id
+        size = 7 if m0.jnt_type[j] == mujoco.mjtJoint.mjJNT_FREE else 1
+        adr = m0.joint(n).qposadr[0]
+        d0.qpos[adr:adr + size] = init["qpos"][0][k:k + size]
+        k += size
+    mujoco.mj_forward(m0, d0)
+    plate = d0.xpos[m0.body(PLATE).id]
+    spec = mujoco.MjSpec.from_file(scene)
+    spec.worldbody.add_camera(name="side_cam",
+                              pos=[plate[0] + SIDE_OFFSET[0], plate[1] + SIDE_OFFSET[1], plate[2] + SIDE_OFFSET[2]],
+                              mode=mujoco.mjtCamLight.mjCAMLIGHT_TARGETBODY, targetbody=PLATE)
+    return spec.compile()
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -55,6 +78,7 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=60.0)
     ap.add_argument("--task", default=TASK, help="모델에게 줄 명령 문장")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--side-cam", action="store_true", help="옆 카메라를 추가해서 3대로 평가 (실험 A 모델용)")
     ap.add_argument("--n-action-steps", type=int, default=None,
                     help="예측한 행동 묶음 중 몇 스텝만 실행하고 다시 예측할지 (작을수록 자주 다시 봄)")
     ap.add_argument("--no-viewer", action="store_true")
@@ -78,7 +102,11 @@ def main():
           f"묶음 실행 스텝: {policy.config.n_action_steps}")
 
     # ---------------------------------------------------------------- 씬 준비
-    model = mujoco.MjModel.from_xml_path(args.scene)
+    if args.side_cam:
+        model = build_with_side_cam(args.scene, np.load(args.init_states))
+        CAMERAS["observation.images.side"] = "side_cam"
+    else:
+        model = mujoco.MjModel.from_xml_path(args.scene)
     data = mujoco.MjData(model)
     home_key = model.key("home").id
     qadr = [model.joint(PREFIX + j).qposadr[0] for j in ARM_JOINTS]
